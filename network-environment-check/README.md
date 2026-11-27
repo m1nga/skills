@@ -8,6 +8,7 @@ Find out what network a public IP belongs to, why reputation scores disagree, or
 - Reads existing latency and port observations from a report. For a local port question it can list TCP listeners and their binding scope on the affected machine. Saved HTML and lookup JSON work offline. A reduced share view omits addresses, prefixes, coordinates and identifying URLs.
 - Checks DNS and anonymous HTTPS to the documented Claude web, sign-in, console and API hosts. The official service status provides a separate point of comparison.
 - Uses an existing browser to interpret split routes, DNS resolvers, WebRTC, GPT or Claude observations, endpoint availability and Cloudflare results. The browser guide includes a local DOM reader.
+- Compares VPS plans by the exact facility, user ISP, forward and return paths, and peak-hour endpoint reliability. Reads supplied measurements and identifies missing evidence before recommending a plan.
 
 ## Who it's for
 

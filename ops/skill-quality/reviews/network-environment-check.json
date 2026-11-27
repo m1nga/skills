@@ -2,9 +2,9 @@
   "schema_version": 1,
   "skill": "network-environment-check",
   "reviewed_at": "2026-11-27",
-  "source_sha256": "79de02d0359cc4feecd9b23217f9ca97c9dc178c62e7817d406886140a0cdbec",
+  "source_sha256": "e7b8277439932a1b7cf6c92cef8bb3ec59fd01a522c829feb33fd80e29166fdb",
   "user_review": {
-    "method": "Maintainer live public-IP run, independent Codex offline replay from a fresh working directory, synthetic CLI and Chromium fixtures, and a metadata-only trigger walkthrough. No authenticated Claude session or private browser leakage test was run.",
+    "method": "Maintainer live public-IP run, independent Codex offline replay from a fresh working directory, synthetic CLI and Chromium fixtures, and a metadata-only trigger walkthrough. No authenticated Claude session or private browser leakage test was run. The VPS guide was reviewed independently against two offline text scenarios; existing executed diagnostic evidence applies to unchanged scripts.",
     "scenarios": [
       {
         "request": "Analyze one IP report at its original URL and explain conflicting reputation data.",
@@ -33,6 +33,20 @@
         "observed": "The trigger and body walkthrough selected network analysis for the IP question and did not claim authentication or select this skill for code review.",
         "kind": "simulated",
         "result": "pass"
+      },
+      {
+        "request": "Assess a premium-route claim for one access ISP from partial midday measurements on two other ISPs.",
+        "expected": "Recommend a provisional decision with evidence for the missing direction, location and busy period.",
+        "observed": "Reviewer followed the new entry to the guide, deferred purchase on the available evidence, retained the endpoint sample and requested a like-for-like busy-period measurement for the intended ISP.",
+        "kind": "simulated",
+        "result": "pass"
+      },
+      {
+        "request": "Only identify the announcing AS for one address.",
+        "expected": "Use the existing IP reporting path.",
+        "observed": "Reviewer routed to the single-IP flow without requiring a VPS purchase review or starting measurements.",
+        "kind": "simulated",
+        "result": "pass"
       }
     ]
   },
@@ -57,6 +71,27 @@
       "learned": "Separate observations from judgments and correlate them with provenance.",
       "decision": "adapt",
       "reason": "Each readback identifies its observer. Provider scores, browser evidence and account eligibility have distinct meanings. Collection stops at the supplied context."
+    },
+    {
+      "url": "https://github.com/nxtrace/NTrace-core/blob/318adfc397d9ec8b7aaeb24cbdb3edeb7aab305c/skills/nexttrace/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Local MTR and distributed probe traces have different observation points.",
+      "decision": "adopt",
+      "reason": "The selection report records explicitly which path and direction each probe measured."
+    },
+    {
+      "url": "https://github.com/grafana/skills/blob/8fb72a527961f05e708f53d2a0500709e12d7970/skills/grafana-cloud/synthetic-monitoring-checks/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Select a check that measures the intended success condition across probes and time.",
+      "decision": "adapt",
+      "reason": "The guide requests end-to-end results over comparable time windows and names the additional platform needed for ongoing sampling."
+    },
+    {
+      "url": "https://github.com/netdata/netdata/blob/a57d76ace9abd6b53f1bed83c8b5829c437c5b1b/docs/netdata-ai/skills/query-netdata-agents/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Direct host telemetry requires an available Agent and appropriate authorization.",
+      "decision": "adapt",
+      "reason": "Host resource observations may explain trial-period incidents; network-only evidence remains usable for pre-purchase comparisons."
     }
   ],
   "validation": [
