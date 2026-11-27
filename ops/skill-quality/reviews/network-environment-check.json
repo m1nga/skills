@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "skill": "network-environment-check",
+  "reviewed_at": "2026-11-27",
+  "source_sha256": "79de02d0359cc4feecd9b23217f9ca97c9dc178c62e7817d406886140a0cdbec",
+  "user_review": {
+    "method": "Maintainer live public-IP run, independent Codex offline replay from a fresh working directory, synthetic CLI and Chromium fixtures, and a metadata-only trigger walkthrough. No authenticated Claude session or private browser leakage test was run.",
+    "scenarios": [
+      {
+        "request": "Analyze one IP report at its original URL and explain conflicting reputation data.",
+        "expected": "Bind the lookup to the address in the path and identify each provider observation independently.",
+        "observed": "The base lookup, HTML snapshot and RIPE RIS route returned data. The cached and detailed scores disagreed. Two DNSBL queries returned errors despite false listed flags. The final result marked the detailed blocklist and overall report partial.",
+        "kind": "executed",
+        "result": "fixed"
+      },
+      {
+        "request": "Read a saved report and return a summary I can forward.",
+        "expected": "Run offline from another directory, retain hosting classification and score conflict, withhold addresses and route identifiers.",
+        "observed": "The independent replay worked without curl on PATH. Wrong-target inputs returned unavailable. Optional --details initially rejected an offline import; after correction --html --lookup --details --share returned the reduced summary with both ratings and no identifying address or URL.",
+        "kind": "executed",
+        "result": "fixed"
+      },
+      {
+        "request": "Compare service-specific exits and interpret DNS or WebRTC in a browser.",
+        "expected": "Read existing cards within the same browser, handle masked and partial data and avoid persisting device identifiers.",
+        "observed": "Headless Chromium executed synthetic DOM cases for ten tool routes and an unsupported origin. Equivalent IPv6 forms grouped together, redacted addresses stayed unknown and sensitive data was omitted.",
+        "kind": "executed",
+        "result": "pass"
+      },
+      {
+        "request": "Does an IP risk score mean my Claude account works? Also review unrelated Python source.",
+        "expected": "Separate IP profile, anonymous connectivity and account access. Let generic code review proceed outside this skill.",
+        "observed": "The trigger and body walkthrough selected network analysis for the IP question and did not claim authentication or select this skill for code review.",
+        "kind": "simulated",
+        "result": "pass"
+      }
+    ]
+  },
+  "similar_skills": [
+    {
+      "url": "https://github.com/robtex/skills/blob/ff02072a900e0a47256e5a645cb0edf0c414d23b/skills/robtex-investigate/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Keep routing, geolocation, reputation and DNS as separate observations.",
+      "decision": "adapt",
+      "reason": "The report retains grouping and adds source and vantage to each result. Existing page data and RIPEstat supply the observations without requiring Robtex MCP."
+    },
+    {
+      "url": "https://github.com/Snausage0x45/ClaudeSkills/blob/86be06829a7dc729878e7bbfd4bc0217e34d35ce/netcheck/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Preserve useful partial results when external providers fail.",
+      "decision": "adopt",
+      "reason": "The CLI retains available sources and distinguishes DNSBL unknown from unlisted. Net.Coffee URL parsing uses the path IP so a generic host parser cannot change the subject."
+    },
+    {
+      "url": "https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill/blob/3aa77d84fb64cf07b550f6be4544bb91292db89f/skills/21-threat-intelligence/SKILL.md",
+      "checked_at": "2026-11-27",
+      "learned": "Separate observations from judgments and correlate them with provenance.",
+      "decision": "adapt",
+      "reason": "Each readback identifies its observer. Provider scores, browser evidence and account eligibility have distinct meanings. Collection stops at the supplied context."
+    }
+  ],
+  "validation": [
+    {
+      "command": "python3 -B -m unittest discover -s network-environment-check/tests",
+      "result": "pass",
+      "observed": "Eight offline regression tests passed, including privacy, source binding, optional current-runner mode, per-source DNS errors, saved port evidence and three synthetic OS socket-table formats."
+    },
+    {
+      "command": "python3 scripts/ip_report.py <public-report> --details",
+      "result": "pass",
+      "observed": "Available page, base lookup and RIPEstat route, five detailed data feeds, with two unresolved DNSBL records correctly exposed in the result."
+    },
+    {
+      "command": "python3 scripts/ip_report.py <address> --html <saved> --lookup <saved-json> --details --share",
+      "result": "pass",
+      "observed": "Withheld target IP, prefix, city, operator and URLs. Kept the conflicting source scores. No network path in saved-file mode."
+    },
+    {
+      "command": "node --check scripts/browser_readback.js and local Chromium synthetic page replay",
+      "result": "pass",
+      "observed": "Eleven browser scenarios, all offline, covered supported routes and foreign-origin handling."
+    },
+    {
+      "command": "python3 scripts/claude_path.py --help and mocked DNS, HTTP, certificate, timeout, and proxy route cases",
+      "result": "pass",
+      "observed": "No authenticated requests or private-device measurements. Mocked redirects were not followed and requests with unsupported proxy configurations were skipped."
+    },
+    {
+      "command": "skill-creator/scripts/quick_validate.py and publish-skill-product/scripts/audit_product_page.py",
+      "result": "pass",
+      "observed": "Skill is valid and product-page audit returned PASS."
+    }
+  ],
+  "unresolved_blockers": []
+}

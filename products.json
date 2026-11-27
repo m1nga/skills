@@ -339,6 +339,21 @@
         "academic-records",
         "codex"
       ]
+    },
+    {
+      "name": "network-environment-check",
+      "title": "Check IP reputation and diagnose Claude connectivity",
+      "description": "Analyze a public IP, compare routing and reputation data, and diagnose Claude connectivity, browser egress, DNS and WebRTC from the affected network.",
+      "topics": [
+        "agent-skill",
+        "ip-address",
+        "network-diagnostics",
+        "dns",
+        "webrtc",
+        "bgp",
+        "claude-code",
+        "codex"
+      ]
     }
   ]
 }

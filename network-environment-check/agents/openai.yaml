@@ -1,0 +1,4 @@
+interface:
+  display_name: "Network Environment Check"
+  short_description: "Inspect IP reputation, network exits and Claude connectivity"
+  default_prompt: "Use $network-environment-check to analyze this IP or diagnose my network path to Claude."
