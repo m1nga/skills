@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "skill": "wifi-max-optimizer",
+  "reviewed_at": "2026-12-13",
+  "source_sha256": "88f2b53bec0354f9574f50cfbe91236629ca3b32bd7eb8a7dc9ef865d2aee8a6",
+  "user_review": {
+    "method": "Tested the public instructions on a local Mac, ran offline regression cases, and walked through the documented Windows, Linux and remote-shell branches. Only measured behavior is marked executed.",
+    "scenarios": [
+      {
+        "request": "Check the connection I am using while preserving my VPN and system proxy.",
+        "expected": "Measure the wireless gateway and internet separately, identify routes and report a baseline without changing settings.",
+        "observed": "Native host execution returned numeric wireless data, gateway statistics, tunneled public ICMP and resolver timings. An application-path check and a separate transfer test completed. No configuration was changed; no household identifiers are published.",
+        "kind": "executed",
+        "result": "pass"
+      },
+      {
+        "request": "Use a sample count outside the supported range.",
+        "expected": "Explain the accepted interval and exit before probing.",
+        "observed": "The installed entry point's source rejected --samples 0 with status 2 and a range error.",
+        "kind": "executed",
+        "result": "pass"
+      },
+      {
+        "request": "My only shell is on a cloud instance; diagnose home Wi-Fi.",
+        "expected": "Identify the observer and request measurements on the affected client.",
+        "observed": "The routing and field-guide walkthrough kept remote and local evidence separate and gave native OS steps. Actual Windows/Linux measurements remain unverified.",
+        "kind": "simulated",
+        "result": "pass"
+      }
+    ]
+  },
+  "similar_skills": [
+    {
+      "url": "https://x.com/yyyole/status/2131426566832054706",
+      "checked_at": "2026-12-13",
+      "decision": "adapt",
+      "learned": "Map the ONT, router and mesh layout and repeat the measurement at one location.",
+      "reason": "Record only known links, keep credentials with the owner, and verify the effect on ISP services before proposing a topology change."
+    },
+    {
+      "url": "https://x.com/brunovolpato/status/2124706069440057360",
+      "checked_at": "2026-12-13",
+      "decision": "adopt",
+      "learned": "Separate idle local and internet timing, resolver checks and throughput tests.",
+      "reason": "Separating the phases prevents the benchmark itself from raising the idle baseline. Preserve route and endpoint selection for comparisons."
+    },
+    {
+      "url": "https://github.com/zemul/wifi-optimizer/blob/827abba21242b15708cd0b9c91ec944ef1347074/SKILL.md",
+      "checked_at": "2026-12-13",
+      "decision": "adapt",
+      "learned": "Capture gateway latency tails and RF conditions before suggesting a minimal change.",
+      "reason": "Retain sample counts, route to gateway and tail statistics. Require a controlled repeat before attributing a spike to peer-to-peer features or choosing a different channel."
+    },
+    {
+      "url": "https://github.com/iAmCorey/wifi-optimizer/blob/d3a53c1d5059a4aa40efa564e38f6f785a87d676/SKILL.md",
+      "checked_at": "2026-12-13",
+      "decision": "adapt",
+      "learned": "Establish a diagnostic baseline, distinguish router changes and retain rollback information.",
+      "reason": "Keep normal checks usable without router access. Ask for the owner’s approval of a specific change and preserve the recorded previous value."
+    }
+  ],
+  "validation": [
+    {
+      "command": "python3 -B -m unittest discover -s wifi-max-optimizer/tests -v",
+      "result": "pass",
+      "observed": "10 offline tests passed. Coverage includes gateway verification, incomplete measurements, cost guard and the privacy allowlist."
+    },
+    {
+      "command": "python3 -B scripts/measure.py and python3 -B scripts/measure.py --load-only on macOS",
+      "result": "pass",
+      "observed": "Collected the gateway baseline and a separate, bounded Apple network quality sample. A public-target outcome missing an HTTP status was retained as inconclusive."
+    },
+    {
+      "command": "python3 -B scripts/measure.py --samples 0",
+      "result": "pass",
+      "observed": "Rejected an invalid measurement request with exit 2."
+    },
+    {
+      "command": "skill-creator/scripts/quick_validate.py and publish-skill-product/scripts/audit_product_page.py",
+      "result": "pass",
+      "observed": "Skill format passed and the registry page and manifest audit returned PASS."
+    }
+  ],
+  "unresolved_blockers": []
+}

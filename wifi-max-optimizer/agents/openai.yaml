@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wi-Fi MAX Optimizer"
+  short_description: "Find the cause of slow Wi-Fi and latency spikes"
+  default_prompt: "Use $wifi-max-optimizer to check my current connection, locate the cause of lag and show the measurements."

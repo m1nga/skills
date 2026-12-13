@@ -354,6 +354,21 @@
         "claude-code",
         "codex"
       ]
+    },
+    {
+      "name": "wifi-max-optimizer",
+      "title": "Diagnose slow Wi-Fi and latency spikes with Wi-Fi MAX Optimizer",
+      "description": "Diagnose slow Wi-Fi, dropped calls and latency spikes by comparing the wireless link, gateway, internet, DNS and VPN paths, then retest a single change.",
+      "topics": [
+        "agent-skill",
+        "wifi",
+        "home-network",
+        "network-diagnostics",
+        "latency",
+        "bufferbloat",
+        "macos",
+        "codex"
+      ]
     }
   ]
 }
